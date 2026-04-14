@@ -7,27 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F7F5F0;
-    --surface: #FFFFFF;
-    --surface2: #F0EDE8;
-    --border: rgba(0,0,0,0.10);
-    --border2: rgba(0,0,0,0.18);
-    --text: #1A1814;
-    --text2: #7A7568;
-    --text3: #B0AA9E;
-    --green: #1D9E75;
-    --green-bg: #E1F5EE;
-    --green-text: #0A5A40;
-    --red: #D85A30;
-    --red-bg: #FAECE7;
-    --red-text: #7A2A10;
-    --accent: #3C3489;
-    --accent-bg: #EEEDFE;
-    --radius: 14px;
-    --radius-sm: 8px;
+    --bg: #F7F5F0; --surface: #FFFFFF; --surface2: #F0EDE8;
+    --border: rgba(0,0,0,0.10); --border2: rgba(0,0,0,0.18);
+    --text: #1A1814; --text2: #7A7568; --text3: #B0AA9E;
+    --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0A5A40;
+    --red: #D85A30; --red-bg: #FAECE7; --red-text: #7A2A10;
+    --accent: #534AB7; --radius: 14px; --radius-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 2rem; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 3rem; }
   .header { background: var(--surface); border-bottom: 0.5px solid var(--border2); padding: 1.25rem 1.5rem 1rem; position: sticky; top: 0; z-index: 10; }
   .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
   .header p { font-size: 12px; color: var(--text2); margin-top: 2px; }
@@ -49,24 +37,30 @@
   .content { padding: 1rem; }
   .section-title { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; margin-top: 1.25rem; }
   .section-title:first-child { margin-top: 0; }
-  .card { background: var(--surface); border-radius: var(--radius); border: 0.5px solid var(--border); overflow: hidden; }
-  .item-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 0.5px solid var(--border); gap: 8px; }
+
+  /* Chunk groups */
+  .chunk-group { margin-bottom: 12px; }
+  .chunk-header { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--radius) var(--radius) 0 0; cursor: pointer; user-select: none; }
+  .chunk-header.collapsed { border-radius: var(--radius); }
+  .chunk-title-row { display: flex; align-items: center; gap: 8px; }
+  .chunk-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .chunk-name { font-size: 15px; font-weight: 500; color: var(--text); }
+  .chunk-count { font-size: 12px; color: var(--text2); }
+  .chunk-chevron { font-size: 11px; color: var(--text2); transition: transform 0.2s; display: inline-block; }
+  .chunk-chevron.open { transform: rotate(180deg); }
+  .chunk-body { border: 0.5px solid var(--border2); border-top: none; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+  .item-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 0.5px solid var(--border); gap: 8px; background: var(--surface); }
   .item-row:last-child { border-bottom: none; }
   .item-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-  .item-name { font-size: 15px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .badge { font-size: 10px; padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
-  .badge-plus { background: var(--green-bg); color: var(--green-text); }
-  .badge-minus { background: var(--red-bg); color: var(--red-text); }
-  .badge-done { background: var(--green-bg); color: var(--green-text); }
-  .badge-reward { background: var(--accent-bg); color: var(--accent); }
+  .item-name { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .pts-label { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; min-width: 48px; text-align: right; }
-  .pts-label.plus { color: var(--green); }
-  .pts-label.minus { color: var(--red); }
-  .btn-sm { background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 5px 12px; font-size: 13px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); cursor: pointer; white-space: nowrap; transition: background 0.12s; }
+  .pts-plus { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--green); font-weight: 500; white-space: nowrap; }
+  .pts-minus { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--red); font-weight: 500; white-space: nowrap; }
+  .pts-zero { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text2); font-weight: 500; white-space: nowrap; }
+  .btn-sm { background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 5px 11px; font-size: 13px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); cursor: pointer; white-space: nowrap; transition: background 0.12s; }
   .btn-sm:hover { background: #E8E4DC; }
   .btn-sm:active { transform: scale(0.97); }
-  .btn-del { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; transition: color 0.12s; }
+  .btn-del { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 17px; line-height: 1; padding: 0 2px; transition: color 0.12s; }
   .btn-del:hover { color: var(--red); }
   .btn-undo { background: none; border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 4px 10px; font-size: 12px; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; color: var(--text2); white-space: nowrap; transition: all 0.12s; }
   .btn-undo:hover { border-color: var(--red); color: var(--red); background: var(--red-bg); }
@@ -74,25 +68,43 @@
   .btn-claim:hover { opacity: 0.85; }
   .add-form { background: var(--surface); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 14px 16px; }
   .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  input[type="text"], input[type="number"] { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: var(--text); background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 8px 12px; outline: none; transition: border-color 0.15s; -webkit-appearance: none; }
-  input[type="text"] { flex: 1; min-width: 140px; }
-  input[type="number"] { width: 88px; }
-  input:focus { border-color: var(--accent); background: var(--surface); }
+  .input-row + .input-row { margin-top: 8px; }
+  input[type="text"], input[type="number"], select { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: var(--text); background: var(--surface2); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 8px 10px; outline: none; transition: border-color 0.15s; -webkit-appearance: none; }
+  input[type="text"] { flex: 1; min-width: 130px; }
+  input[type="number"] { width: 80px; }
+  select { flex: 1; min-width: 130px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7568' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px; }
+  input:focus, select:focus { border-color: var(--accent); background-color: var(--surface); }
   input::placeholder { color: var(--text3); }
   .btn-add-main { background: var(--text); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 18px; font-size: 14px; font-family: 'Noto Sans JP', sans-serif; font-weight: 500; cursor: pointer; white-space: nowrap; transition: opacity 0.12s; }
   .btn-add-main:hover { opacity: 0.85; }
+  .btn-add-main:active { transform: scale(0.97); }
   .hint { font-size: 12px; color: var(--text3); margin-top: 8px; }
-  .history-date-header { padding: 8px 16px 6px; font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; background: var(--surface2); border-bottom: 0.5px solid var(--border); }
+  .card { background: var(--surface); border-radius: var(--radius); border: 0.5px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+  .badge-done { font-size: 11px; background: var(--green-bg); color: var(--green-text); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .badge-reward { font-size: 11px; background: #EEEDFE; color: #534AB7; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  .history-date-header { padding: 7px 14px; font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; background: var(--surface2); border-bottom: 0.5px solid var(--border); }
+  .chunk-tag { font-size: 11px; color: var(--text2); flex-shrink: 0; white-space: nowrap; }
   .empty { padding: 2rem; text-align: center; font-size: 14px; color: var(--text3); }
-  @media (max-width: 400px) { .score-num { font-size: 44px; } .item-name { font-size: 14px; } }
+
+  /* Color dots */
+  .dot-purple { background: #7F77DD; }
+  .dot-teal   { background: #1D9E75; }
+  .dot-coral  { background: #D85A30; }
+  .dot-blue   { background: #378ADD; }
+  .dot-amber  { background: #BA7517; }
+  .dot-pink   { background: #D4537E; }
+
+  @media (max-width: 400px) { .score-num { font-size: 44px; } }
   @media (min-width: 600px) { body { max-width: 560px; margin: 0 auto; } }
 </style>
 </head>
 <body>
+
 <div class="header">
   <h1>ポイント手帳</h1>
   <p>行動にポイントをつけて、ご褒美を目指そう</p>
 </div>
+
 <div class="score-wrap">
   <div class="score-top">
     <div class="score-num zero" id="total-pts">0</div>
@@ -102,6 +114,7 @@
   <div class="progress-bg"><div class="progress-fill" id="prog-bar" style="width:0%"></div></div>
   <div class="progress-label" id="next-reward-label">ご褒美を設定してみよう</div>
 </div>
+
 <div class="tabs-wrap">
   <div class="tabs">
     <button class="tab active" onclick="showTab('actions')">行動</button>
@@ -109,22 +122,45 @@
     <button class="tab" onclick="showTab('history')">履歴</button>
   </div>
 </div>
+
+<!-- Actions Tab -->
 <div class="content" id="tab-actions">
-  <div class="section-title">行動リスト</div>
-  <div class="card" style="margin-bottom:12px"><div id="action-list"></div></div>
+  <div id="chunks-container"></div>
+
+  <div class="section-title">新しいカテゴリーを追加</div>
+  <div class="add-form" style="margin-bottom:12px">
+    <div class="input-row">
+      <input type="text" id="new-chunk-name" placeholder="例: YouTube、勉強、運動" />
+      <select id="new-chunk-color">
+        <option value="coral">オレンジ</option>
+        <option value="teal">緑</option>
+        <option value="purple">紫</option>
+        <option value="blue">青</option>
+        <option value="amber">黄</option>
+        <option value="pink">ピンク</option>
+      </select>
+      <button class="btn-add-main" onclick="addChunk()">追加</button>
+    </div>
+  </div>
+
   <div class="section-title">新しい行動を追加</div>
   <div class="add-form">
     <div class="input-row">
-      <input type="text" id="new-action-name" placeholder="例: 30分運動した" />
-      <input type="number" id="new-action-pts" placeholder="pt (例: 10)" />
+      <input type="text" id="new-action-name" placeholder="例: 動画投稿" />
+      <input type="number" id="new-action-pts" placeholder="pt" />
+    </div>
+    <div class="input-row">
+      <select id="new-action-chunk"></select>
       <button class="btn-add-main" onclick="addAction()">追加</button>
     </div>
-    <p class="hint">プラス数字でポイント獲得、マイナス数字でペナルティになります</p>
+    <p class="hint">プラスでポイント、マイナスでペナルティ、0も設定できます</p>
   </div>
 </div>
+
+<!-- Rewards Tab -->
 <div class="content" id="tab-rewards" style="display:none">
   <div class="section-title">ご褒美リスト</div>
-  <div class="card" style="margin-bottom:12px"><div id="reward-list"></div></div>
+  <div class="card"><div id="reward-list"></div></div>
   <div class="section-title">新しいご褒美を追加</div>
   <div class="add-form">
     <div class="input-row">
@@ -134,98 +170,248 @@
     </div>
   </div>
 </div>
+
+<!-- History Tab -->
 <div class="content" id="tab-history" style="display:none">
   <div class="section-title">獲得履歴</div>
-  <div class="card"><div id="history-list"><div class="empty">まだ行動を記録していません</div></div></div>
+  <div class="card"><div id="history-list"><div class="empty">まだ記録していません</div></div></div>
 </div>
+
 <script>
   function loadData() {
-    try { const s = localStorage.getItem('point-techou'); if (s) return JSON.parse(s); } catch(e) {}
-    return { totalPts: 0, actions: [{id:1,name:'30分運動した',pts:10},{id:2,name:'早起きした',pts:5},{id:3,name:'本を読んだ',pts:8},{id:4,name:'スマホを見すぎた',pts:-5},{id:5,name:'夜更かしした',pts:-10}], rewards: [{id:1,name:'お気に入りのスイーツ',pts:50,done:false},{id:2,name:'映画を観る',pts:100,done:false}], history: [], nextId: 20 };
+    try { const s = localStorage.getItem('point-techou-v2'); if (s) return JSON.parse(s); } catch(e) {}
+    return {
+      totalPts: 0,
+      chunks: [
+        { id: 1, name: 'YouTube', color: 'coral' },
+        { id: 2, name: '運動', color: 'teal' },
+        { id: 3, name: 'SNS', color: 'purple' },
+      ],
+      actions: [
+        { id: 1, name: '動画投稿', pts: 10, chunkId: 1 },
+        { id: 2, name: '台本作成', pts: 5, chunkId: 1 },
+        { id: 3, name: '30分ランニング', pts: 8, chunkId: 2 },
+        { id: 4, name: 'ストレッチ', pts: 3, chunkId: 2 },
+        { id: 5, name: 'Xいいねついた', pts: 1, chunkId: 3 },
+        { id: 6, name: 'スマホでX見た', pts: 0, chunkId: 3 },
+      ],
+      rewards: [
+        { id: 1, name: 'お気に入りのスイーツ', pts: 50, done: false },
+        { id: 2, name: '映画を観る', pts: 100, done: false },
+      ],
+      history: [],
+      nextId: 30,
+      collapsedChunks: {}
+    };
   }
-  let data = loadData();
-  let { totalPts, actions, rewards, history, nextId } = data;
-  function save() { try { localStorage.setItem('point-techou', JSON.stringify({totalPts,actions,rewards,history,nextId})); } catch(e) {} }
+
+  let d = loadData();
+  let { totalPts, chunks, actions, rewards, history, nextId } = d;
+  let collapsedChunks = d.collapsedChunks || {};
+
+  function save() {
+    try { localStorage.setItem('point-techou-v2', JSON.stringify({ totalPts, chunks, actions, rewards, history, nextId, collapsedChunks })); } catch(e) {}
+  }
+
   function nowStamp() {
-    const d = new Date();
-    return { date: d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0'), time: String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0') };
+    const dt = new Date();
+    return {
+      date: dt.getFullYear()+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+String(dt.getDate()).padStart(2,'0'),
+      time: String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')
+    };
   }
+
   function showTab(name) {
-    ['actions','rewards','history'].forEach((t,i) => { document.getElementById('tab-'+t).style.display=t===name?'':'none'; document.querySelectorAll('.tab')[i].classList.toggle('active',t===name); });
+    ['actions','rewards','history'].forEach((t,i) => {
+      document.getElementById('tab-'+t).style.display = t===name?'':'none';
+      document.querySelectorAll('.tab')[i].classList.toggle('active', t===name);
+    });
   }
-  function renderActions() {
-    const el = document.getElementById('action-list');
-    if (!actions.length) { el.innerHTML='<div class="empty">行動を追加してみよう</div>'; return; }
-    el.innerHTML = actions.map(a => {
-      const plus=a.pts>=0, sign=plus?'+':'';
-      return `<div class="item-row"><div class="item-left"><span class="item-name">${esc(a.name)}</span><span class="badge ${plus?'badge-plus':'badge-minus'}">${plus?'+ポイント':'ペナルティ'}</span></div><div class="item-right"><span class="pts-label ${plus?'plus':'minus'}">${sign}${a.pts}pt</span><button class="btn-sm" onclick="logAction(${a.id})">記録</button><button class="btn-del" onclick="delAction(${a.id})">×</button></div></div>`;
+
+  function toggleChunk(id) {
+    collapsedChunks[id] = !collapsedChunks[id];
+    save();
+    renderChunks();
+  }
+
+  function renderChunks() {
+    const container = document.getElementById('chunks-container');
+    if (!chunks.length) {
+      container.innerHTML = '<div class="empty" style="padding:1.5rem 0">カテゴリーを追加してみよう</div>';
+      updateChunkSelect(); return;
+    }
+    container.innerHTML = chunks.map(chunk => {
+      const chunkActions = actions.filter(a => a.chunkId === chunk.id);
+      const collapsed = !!collapsedChunks[chunk.id];
+      const bodyRows = chunkActions.length === 0
+        ? '<div class="item-row"><span style="font-size:13px;color:var(--text3)">行動を追加してみよう</span></div>'
+        : chunkActions.map(a => {
+            const ptsClass = a.pts > 0 ? 'pts-plus' : a.pts < 0 ? 'pts-minus' : 'pts-zero';
+            const sign = a.pts > 0 ? '+' : '';
+            return `<div class="item-row">
+              <div class="item-left"><span class="item-name">${esc(a.name)}</span></div>
+              <div class="item-right">
+                <span class="${ptsClass}">${sign}${a.pts}pt</span>
+                <button class="btn-sm" onclick="logAction(${a.id})">記録</button>
+                <button class="btn-del" onclick="delAction(${a.id})">×</button>
+              </div>
+            </div>`;
+          }).join('');
+      return `<div class="chunk-group">
+        <div class="chunk-header${collapsed?' collapsed':''}" onclick="toggleChunk(${chunk.id})">
+          <div class="chunk-title-row">
+            <div class="chunk-dot dot-${chunk.color}"></div>
+            <span class="chunk-name">${esc(chunk.name)}</span>
+            <span class="chunk-count">${chunkActions.length}件</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="btn-del" style="font-size:14px" onclick="event.stopPropagation();delChunk(${chunk.id})">×</button>
+            <span class="chunk-chevron${collapsed?'':' open'}">▼</span>
+          </div>
+        </div>
+        ${collapsed ? '' : `<div class="chunk-body">${bodyRows}</div>`}
+      </div>`;
     }).join('');
+    updateChunkSelect();
   }
+
+  function updateChunkSelect() {
+    const sel = document.getElementById('new-action-chunk');
+    sel.innerHTML = chunks.length
+      ? chunks.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')
+      : '<option value="">カテゴリーを先に追加</option>';
+  }
+
   function renderRewards() {
     const el = document.getElementById('reward-list');
-    if (!rewards.length) { el.innerHTML='<div class="empty">ご褒美を追加してみよう</div>'; return; }
+    if (!rewards.length) { el.innerHTML = '<div class="empty">ご褒美を追加してみよう</div>'; return; }
     el.innerHTML = rewards.map(r => {
-      let action = r.done ? '<span class="badge badge-done">達成!</span>' : (totalPts>=r.pts ? `<button class="btn-claim" onclick="claimReward(${r.id})">受け取る</button>` : `<span style="font-size:13px;color:var(--text3)">あと${r.pts-totalPts}pt</span>`);
-      return `<div class="item-row"><div class="item-left"><span class="item-name">${esc(r.name)}</span><span class="badge badge-reward">${r.pts}pt</span></div><div class="item-right">${action}<button class="btn-del" onclick="delReward(${r.id})">×</button></div></div>`;
+      let action = r.done
+        ? '<span class="badge-done">達成!</span>'
+        : (totalPts >= r.pts
+            ? `<button class="btn-claim" onclick="claimReward(${r.id})">受け取る</button>`
+            : `<span style="font-size:13px;color:var(--text3)">あと${r.pts-totalPts}pt</span>`);
+      return `<div class="item-row">
+        <div class="item-left" style="flex-direction:column;align-items:flex-start;gap:2px">
+          <span class="item-name">${esc(r.name)}</span>
+          <span class="badge-reward">${r.pts}pt 必要</span>
+        </div>
+        <div class="item-right">${action}<button class="btn-del" onclick="delReward(${r.id})">×</button></div>
+      </div>`;
     }).join('');
   }
+
   function renderHistory() {
     const el = document.getElementById('history-list');
-    if (!history.length) { el.innerHTML='<div class="empty">まだ行動を記録していません</div>'; return; }
-    const grouped=[]; const dateMap={};
-    [...history].reverse().forEach(h => { if(!dateMap[h.date]){dateMap[h.date]=[];grouped.push({date:h.date,items:dateMap[h.date]});} dateMap[h.date].push(h); });
+    if (!history.length) { el.innerHTML = '<div class="empty">まだ記録していません</div>'; return; }
+    const grouped = [], dateMap = {};
+    [...history].reverse().forEach(h => {
+      if (!dateMap[h.date]) { dateMap[h.date] = []; grouped.push({ date: h.date, items: dateMap[h.date] }); }
+      dateMap[h.date].push(h);
+    });
     el.innerHTML = grouped.map(g => {
       const rows = g.items.map(h => {
-        const plus=h.pts>=0, sign=plus?'+':'';
-        const isLatest = h===history[history.length-1];
+        const ptsClass = h.pts > 0 ? 'pts-plus' : h.pts < 0 ? 'pts-minus' : 'pts-zero';
+        const sign = h.pts > 0 ? '+' : '';
+        const isLatest = h === history[history.length - 1];
         const undoBtn = isLatest ? `<button class="btn-undo" onclick="undoLast()">取り消し</button>` : '';
-        return `<div class="item-row"><span class="item-name">${esc(h.name)}</span><div class="item-right"><span class="pts-label ${plus?'plus':'minus'}">${sign}${h.pts}pt</span><span style="font-size:12px;color:var(--text3);min-width:36px;text-align:right">${h.time}</span>${undoBtn}</div></div>`;
+        const chunkTag = h.chunkName ? `<span class="chunk-tag">· ${esc(h.chunkName)}</span>` : '';
+        return `<div class="item-row">
+          <div class="item-left" style="min-width:0">
+            <span class="item-name">${esc(h.name)}</span>${chunkTag}
+          </div>
+          <div class="item-right">
+            <span class="${ptsClass}">${sign}${h.pts}pt</span>
+            <span style="font-size:12px;color:var(--text3)">${h.time}</span>
+            ${undoBtn}
+          </div>
+        </div>`;
       }).join('');
       return `<div class="history-date-header">${g.date}</div>${rows}`;
     }).join('');
   }
+
   function updateScore() {
-    const el=document.getElementById('total-pts'); el.textContent=totalPts; el.className='score-num '+(totalPts>0?'positive':totalPts<0?'negative':'zero');
-    const next=rewards.filter(r=>!r.done&&r.pts>totalPts).sort((a,b)=>a.pts-b.pts)[0];
-    const bar=document.getElementById('prog-bar'), label=document.getElementById('next-reward-label');
-    if(next){bar.style.width=Math.max(0,Math.min(100,Math.round(totalPts/next.pts*100)))+'%';label.textContent=`「${next.name}」まであと ${next.pts-totalPts}pt`;}
-    else if(rewards.length>0&&rewards.every(r=>r.done)){bar.style.width='100%';label.textContent='すべてのご褒美を達成しました！';}
-    else{bar.style.width='0%';label.textContent='ご褒美を設定してみよう';}
+    const el = document.getElementById('total-pts');
+    el.textContent = totalPts;
+    el.className = 'score-num ' + (totalPts > 0 ? 'positive' : totalPts < 0 ? 'negative' : 'zero');
+    const next = rewards.filter(r => !r.done && r.pts > totalPts).sort((a,b) => a.pts - b.pts)[0];
+    const bar = document.getElementById('prog-bar'), label = document.getElementById('next-reward-label');
+    if (next) { bar.style.width = Math.max(0,Math.min(100,Math.round(totalPts/next.pts*100)))+'%'; label.textContent = `「${next.name}」まであと ${next.pts-totalPts}pt`; }
+    else if (rewards.length > 0 && rewards.every(r => r.done)) { bar.style.width = '100%'; label.textContent = 'すべてのご褒美を達成しました！'; }
+    else { bar.style.width = '0%'; label.textContent = 'ご褒美を設定してみよう'; }
   }
+
   function logAction(id) {
-    const a=actions.find(x=>x.id===id); if(!a) return;
-    totalPts+=a.pts; const {date,time}=nowStamp();
-    history.push({name:a.name,pts:a.pts,date,time,type:'action',refId:id});
+    const a = actions.find(x => x.id === id); if (!a) return;
+    totalPts += a.pts;
+    const chunk = chunks.find(c => c.id === a.chunkId);
+    const { date, time } = nowStamp();
+    history.push({ name: a.name, pts: a.pts, date, time, type: 'action', refId: id, chunkName: chunk ? chunk.name : '' });
     save(); updateScore(); renderRewards(); renderHistory();
   }
+
   function claimReward(id) {
-    const r=rewards.find(x=>x.id===id); if(!r||totalPts<r.pts) return;
-    totalPts-=r.pts; r.done=true; const {date,time}=nowStamp();
-    history.push({name:'🎁 '+r.name,pts:-r.pts,date,time,type:'reward',refId:id});
+    const r = rewards.find(x => x.id === id); if (!r || totalPts < r.pts) return;
+    totalPts -= r.pts; r.done = true;
+    const { date, time } = nowStamp();
+    history.push({ name: '🎁 ' + r.name, pts: -r.pts, date, time, type: 'reward', refId: id, chunkName: '' });
     save(); updateScore(); renderRewards(); renderHistory();
   }
+
   function undoLast() {
-    if(!history.length) return;
-    const last=history[history.length-1]; totalPts-=last.pts;
-    if(last.type==='reward'){const r=rewards.find(x=>x.id===last.refId);if(r)r.done=false;}
-    history.pop(); save(); updateScore(); renderRewards(); renderHistory();
+    if (!history.length) return;
+    const last = history[history.length - 1];
+    totalPts -= last.pts;
+    if (last.type === 'reward') { const r = rewards.find(x => x.id === last.refId); if (r) r.done = false; }
+    history.pop();
+    save(); updateScore(); renderRewards(); renderHistory();
   }
+
+  function addChunk() {
+    const name = document.getElementById('new-chunk-name').value.trim();
+    const color = document.getElementById('new-chunk-color').value;
+    if (!name) return;
+    chunks.push({ id: nextId++, name, color });
+    document.getElementById('new-chunk-name').value = '';
+    save(); renderChunks();
+  }
+
   function addAction() {
-    const name=document.getElementById('new-action-name').value.trim(), pts=parseInt(document.getElementById('new-action-pts').value);
-    if(!name||isNaN(pts)||pts===0) return;
-    actions.push({id:nextId++,name,pts}); document.getElementById('new-action-name').value=''; document.getElementById('new-action-pts').value='';
-    save(); renderActions();
+    const name = document.getElementById('new-action-name').value.trim();
+    const pts = parseFloat(document.getElementById('new-action-pts').value);
+    const chunkId = parseInt(document.getElementById('new-action-chunk').value);
+    if (!name || isNaN(pts) || !chunkId) return;
+    actions.push({ id: nextId++, name, pts, chunkId });
+    document.getElementById('new-action-name').value = '';
+    document.getElementById('new-action-pts').value = '';
+    save(); renderChunks();
   }
+
   function addReward() {
-    const name=document.getElementById('new-reward-name').value.trim(), pts=parseInt(document.getElementById('new-reward-pts').value);
-    if(!name||!pts||pts<1) return;
-    rewards.push({id:nextId++,name,pts,done:false}); document.getElementById('new-reward-name').value=''; document.getElementById('new-reward-pts').value='';
+    const name = document.getElementById('new-reward-name').value.trim();
+    const pts = parseInt(document.getElementById('new-reward-pts').value);
+    if (!name || !pts || pts < 1) return;
+    rewards.push({ id: nextId++, name, pts, done: false });
+    document.getElementById('new-reward-name').value = '';
+    document.getElementById('new-reward-pts').value = '';
     save(); updateScore(); renderRewards();
   }
-  function delAction(id){actions=actions.filter(a=>a.id!==id);save();renderActions();}
-  function delReward(id){rewards=rewards.filter(r=>r.id!==id);save();updateScore();renderRewards();}
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  renderActions(); renderRewards(); renderHistory(); updateScore();
+
+  function delChunk(id) {
+    if (actions.some(a => a.chunkId === id)) {
+      if (!confirm('このカテゴリーの行動もすべて削除されます。よろしいですか？')) return;
+      actions = actions.filter(a => a.chunkId !== id);
+    }
+    chunks = chunks.filter(c => c.id !== id);
+    save(); renderChunks();
+  }
+
+  function delAction(id) { actions = actions.filter(a => a.id !== id); save(); renderChunks(); }
+  function delReward(id) { rewards = rewards.filter(r => r.id !== id); save(); updateScore(); renderRewards(); }
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  renderChunks(); renderRewards(); renderHistory(); updateScore();
 </script>
 </body>
 </html>
